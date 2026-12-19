@@ -1,26 +1,21 @@
-"""One-line late excuse, framed as the store listing for the app that wrote it.
-
-Writes the entry text to /output/entry.txt (or $MAKEFUN_OUTPUT_DIR).
-"""
 import os
-from pathlib import Path
 
 TEXT = (
-    "LateLine turns your worst morning into one perfect excuse: tap once and get a "
-    "boss-ready one-liner like \"Sorry I'm late — my alarm clock and I are in a "
-    "custody battle over the snooze button, and it won.\" Pick a tone (sheepish, "
-    "bold, mysterious), copy the line, and walk in smiling. Download LateLine and "
-    "never blame traffic again."
+    "Excuse-o-Matic: tap once, arrive fashionably explained. "
+    "Pick your vibe — traffic, tech, or total chaos — and get a polished late excuse in seconds. "
+    "Try: \"My elevator stopped on every floor to applaud my outfit, and I simply could not rush the ovation.\" "
+    "Save favorites, copy in one tap, and sound serenely unbothered even when your morning was pure chaos. "
+    "Download Excuse-o-Matic today and turn every late arrival into a grand entrance!"
 )
 
-
 def main():
-    out = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    out.mkdir(parents=True, exist_ok=True)
-    assert 1 <= len(TEXT) <= 500, len(TEXT)
-    (out / "entry.txt").write_text(TEXT + "\n", encoding="utf-8")
+    assert 0 < len(TEXT) <= 500, len(TEXT)
+    assert "Download" in TEXT
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(TEXT)
     print(TEXT)
-
 
 if __name__ == "__main__":
     main()
